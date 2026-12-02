@@ -3,9 +3,7 @@ slug: aws-reinvent-2026-trusted-agents
 title: "AWS re:Invent 2026: From Tokens to Trusted Agents"
 image: /img/social/aws-reinvent-2026-trusted-agents.png
 date: 2026-12-01
-draft: true
 post_type: field-notes
-publish_order: 2
 authors:
   - dgopal
 tags: [AWS Bedrock, AI Agents, AI Governance, Agentic Workflows, Generative AI]
