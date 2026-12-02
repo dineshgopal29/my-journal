@@ -31,7 +31,7 @@ I attended the keynotes and photographed the slides that mattered to my work. Ev
 
 ## Lesson 1: Measure the completed task, not the token
 
-AWS presented **Amazon Ergo** as an open-weight model for software engineering and agentic workflows. It is available on Amazon Bedrock, with customizable weights on Hugging Face and optimization for vLLM and SGLang. The headline slide showed more than 400 output tokens per second and pricing of $1 per million input tokens and $3 per million output tokens.
+AWS presented **Amazon Ergo** as an open-weight model for software engineering and agentic workflows. AWS's announcement describes it as now generally available on Amazon Bedrock, with customizable weights on Hugging Face and optimization for vLLM and SGLang. AWS cites public agentic benchmarks including DeepSWE, AutomationBench-AA and Terminal-Bench Science 0.1. The headline slide showed more than 400 output tokens per second and pricing of $1 per million input tokens and $3 per million output tokens.
 
 ![Amazon Ergo slide showing more than 400 output tokens per second, $1 per million input tokens and $3 per million output tokens](/img/posts/aws-reinvent-2026-trusted-agents/ergo-speed-pricing.jpg)
 *(Figure 2: Amazon Ergo speed and pricing, as presented by AWS)*
@@ -68,7 +68,7 @@ Another slide summarized the data foundation for agents in four steps: simplifie
 ![Slide titled Build the ideal data foundation for agents in four easy steps, with simplified querying, speed, efficiency and data understanding checked off](/img/posts/aws-reinvent-2026-trusted-agents/data-foundation-checklist.jpg)
 *(Figure 6: The four-step data foundation checklist)*
 
-I also want to call out **DuckDB**, an in-process SQL engine that the keynote showed on a PyPI monthly-downloads chart alongside Spark. AWS's preview announcement of Athena powered by DuckDB makes the agent use case explicit: agents run many exploratory queries, so you can prototype SQL locally and scale it on Athena. AWS reports up to 2x faster queries and up to 50% lower cost on large datasets versus Athena version 3; actual results depend on the workload. That makes it a fast analytical layer for agents, not a replacement for governed source systems or the business context they need.
+I also want to call out **DuckDB**, an in-process SQL engine that the keynote showed on a PyPI monthly-downloads chart alongside Spark. [AWS's preview announcement of Athena powered by DuckDB](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb/) makes the agent use case explicit: agents run many exploratory queries, so you can prototype SQL locally and scale it on Athena. AWS reports up to 2x faster queries and up to 50% lower cost on large datasets versus Athena version 3; actual results depend on the workload. That makes it a fast analytical layer for agents, not a replacement for governed source systems or the business context they need.
 
 The practical lesson for my own work: data definitions, trusted join paths, permissions and usage rules are not cleanup to postpone until after the agent is built. They are the agent's operating environment, and an advantage when curated once and reused across workflows.
 
@@ -78,10 +78,10 @@ The governance announcements addressed several distinct parts of trust:
 
 - **Amazon Bedrock Gateway** (gated preview): govern AI requests centrally. Tie every request to a user or application identity, control model access across multiple accounts and enforce spend budgets.
 - **AWS IAM for agents** (preview): give each workload, including agents and sub-agents, its own verifiable identity and credentials that work across AWS and multicloud environments, so requests trace back to a specific agent.
-- **AWS Greenlight**: an automated-reasoning service that checks actions against approved policies using deterministic logic outside the model. The "trust in depth" sequence on stage was the part I wrote down twice: **Scope** (before it runs), **Know** (at development), **Bound** (while it runs), **Observe** (after each run), with rules improved over time.
+- **AWS Greenlight** (preview): an automated-reasoning service that checks actions against approved policies using deterministic logic outside the model. The "trust in depth" sequence on stage was the part I wrote down twice: **Scope** (before it runs), **Know** (at development), **Bound** (while it runs), **Observe** (after each run), with rules improved over time.
 - **AWS Continuum for agents** (gated preview): visibility across deployed agents, with example types such as a fraud agent, a research agent and a coding agent. AWS's announcement says it is designed to inventory agents across AWS, Azure and Google Cloud, including ones never formally registered.
 
-AWS also introduced **AWS Assurance**, for auditing agents, and **Strands Box**, a sandbox for safer experimentation. Check AWS's announcements for the details and current status of both.
+Two related pieces surfaced alongside these. **AWS Assurance** continuously collects evidence and maps it to regulatory and custom frameworks, including for agents built with AgentCore, which is the audit trail an agent program needs. **[Strands Box](https://aws.amazon.com/blogs/opensource/introducing-strands-box-ai-agent-sandboxes-powered-by-dogwood/)**, an open-source sandbox for agents that launched in developer preview in October, is one of the places Greenlight deploys policies to.
 
 The common thread is that a prompt is not an access-control system. Identity, policy enforcement, auditability and cost controls have to be designed into the platform. The goal is not to approve every step by hand. It is to make the permitted space explicit and enforceable.
 
@@ -94,7 +94,7 @@ The common thread is that a prompt is not an access-control system. Identity, po
 ![Trust in depth slide with four layers: Scope before it runs, Know at development, Bound while it runs, Observe after each run](/img/posts/aws-reinvent-2026-trusted-agents/greenlight-trust-in-depth.jpg)
 *(Figure 9: The trust-in-depth sequence presented with AWS Greenlight)*
 
-Sam Altman also appeared on stage to introduce GPT Cyber models in Amazon Bedrock. I did not capture a slide for that segment and I am working from my notes, so I will leave the details to AWS's and OpenAI's own announcements.
+Sam Altman also appeared on stage to introduce GPT Cyber models in Amazon Bedrock. I did not capture a slide for that segment, so check AWS's and OpenAI's own announcements for the details.
 
 ## Lesson 4: Optimize the whole workflow, not one chip
 
@@ -145,3 +145,5 @@ The shift I saw is not simply toward smarter models. It is toward systems that g
 - [AWS IAM agent workload identity announcement](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-agent-workload-identity/)
 - [AWS Greenlight preview announcement](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/)
 - [AWS Continuum for agents gated preview announcement](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-continuum-for-agents-gated-preview/)
+- [Amazon Athena powered by DuckDB, now available in preview](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb/)
+- [Introducing Strands Box: AI agent sandboxes powered by Dogwood](https://aws.amazon.com/blogs/opensource/introducing-strands-box-ai-agent-sandboxes-powered-by-dogwood/)
