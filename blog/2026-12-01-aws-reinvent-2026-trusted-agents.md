@@ -14,7 +14,7 @@ description: "Field notes from the AWS re:Invent 2026 keynotes: why agent succes
 
 **TL;DR**
 
-- These are my notes and slide photos from the AWS re:Invent 2026 keynotes in Las Vegas, written for engineering leaders building agents.
+- This is what I saw and photographed at the AWS re:Invent 2026 keynotes in Las Vegas, written for engineering leaders building agents.
 - Biggest shift: the unit of value moved from tokens per second to **a task completed reliably, inside clear boundaries, at a cost you can sustain**.
 - Four lessons: measure completed tasks, treat context as part of the product, keep identity and guardrails outside the prompt, and optimize the whole workflow.
 
@@ -24,7 +24,7 @@ I came to re:Invent expecting a model race. What I saw on stage was a stack: dat
 
 ## Context
 
-I attended the keynotes and photographed the slides that mattered to my work. Everything below comes from those photos and my notes. Where a slide carried a price, a speed or a benchmark, I report it as **AWS-presented**, not as something I measured. Several announcements were labelled preview or gated preview on stage, so check current AWS documentation before you plan around any of them.
+I attended the keynotes and photographed the slides that mattered to my work. Everything below comes from what I saw in those photos, cross-checked against AWS's announcements. Where a slide carried a price, a speed or a benchmark, I report it as **AWS-presented**, not as something I measured. Several announcements were labelled preview or gated preview on stage, so check current AWS documentation before you plan around any of them.
 
 ![The AWS re:Invent 2026 stage wall with the aws and re:Invent logos](/img/posts/aws-reinvent-2026-trusted-agents/reinvent-stage.jpg)
 *(Figure 1: The keynote stage at AWS re:Invent 2026, Las Vegas)*
