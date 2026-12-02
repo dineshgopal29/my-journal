@@ -102,7 +102,7 @@ for (const f of files) {
       const prose = content.replace(/^```[\s\S]*?^```/gm, '');
       const words = prose.split(/\s+/).filter(Boolean).length;
       if (words < spec.min || words > spec.max) strict(`${words} words; ${data.post_type} posts run ${spec.min}-${spec.max}`, warn);
-      if (spec.tldr && !/^:::tip\s+TL;DR/m.test(content)) strict('missing a ":::tip TL;DR" box near the top', warn);
+      if (spec.tldr && !/^(:::tip\s+TL;DR|\*\*TL;DR\*\*)/m.test(content)) strict('missing a TL;DR (":::tip TL;DR" box or a bold "**TL;DR**" label) near the top', warn);
       if (spec.takeaways && !/key takeaways/i.test(content)) strict('missing "Key takeaways" in the wrap-up', warn);
       if (spec.limits && !/^##\s+(what .+ is not|when not to use|limits|trade-?offs)/im.test(content))
         strict('missing a limits section (e.g. "What X is not" / "When not to use it")', warn);
